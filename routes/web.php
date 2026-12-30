@@ -12,6 +12,7 @@ use App\Http\Controllers\Dashboard\UserController;
 use App\Http\Controllers\Dashboard\WorkloadRequestController;
 use App\Http\Controllers\DeployHookController;
 use App\Http\Controllers\LandingController;
+use App\Http\Controllers\NexX1Controller;
 use App\Http\Controllers\StripeCheckoutController;
 use Illuminate\Support\Facades\Route;
 
@@ -22,6 +23,8 @@ Route::post('/_deploy', DeployHookController::class)->name('deploy.hook');
 Route::get('/', [LandingController::class, 'home'])->name('home');
 Route::get('/platform', [LandingController::class, 'platform'])->name('platform');
 Route::get('/nvidia-showcase', [LandingController::class, 'nvidiaShowcase'])->name('nvidia.showcase');
+Route::get('/nex-x1', [NexX1Controller::class, 'show'])->name('nex.x1');
+Route::post('/nex-x1/chat', [NexX1Controller::class, 'chat'])->middleware('throttle:25,1')->name('nex.x1.chat');
 Route::get('/pricing', [LandingController::class, 'pricing'])->name('pricing');
 Route::post('/pricing/checkout', [StripeCheckoutController::class, 'checkout'])->name('pricing.checkout');
 Route::get('/pricing/checkout/success', [StripeCheckoutController::class, 'success'])->name('pricing.checkout.success');

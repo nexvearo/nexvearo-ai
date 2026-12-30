@@ -121,6 +121,10 @@
                 </div>
             </div>
 
+            <a href="{{ route('nex.x1') }}" class="inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2.5 text-[15px] font-medium transition-colors {{ request()->routeIs('nex.x1') ? 'bg-[#edf2ff] text-[#142e6e]' : 'text-secondary/75 hover:bg-background-3 hover:text-secondary' }}">
+                <span>Nex X.1</span>
+                <span class="rounded-full bg-[#e8fbc6] px-2 py-0.5 text-[10px] font-semibold uppercase text-[#2a5400]">Demo</span>
+            </a>
             <a href="{{ route('pricing') }}" class="rounded-xl px-3.5 py-2.5 text-[15px] font-medium transition-colors {{ request()->routeIs('pricing') ? 'bg-[#edf2ff] text-[#142e6e]' : 'text-secondary/75 hover:bg-background-3 hover:text-secondary' }}">Pricing</a>
             <a href="{{ route('about') }}" class="rounded-xl px-3.5 py-2.5 text-[15px] font-medium transition-colors {{ request()->routeIs('about') ? 'bg-[#edf2ff] text-[#142e6e]' : 'text-secondary/75 hover:bg-background-3 hover:text-secondary' }}">About</a>
             <a href="{{ route('contact') }}" class="rounded-xl px-3.5 py-2.5 text-[15px] font-medium transition-colors {{ request()->routeIs('contact') ? 'bg-[#edf2ff] text-[#142e6e]' : 'text-secondary/75 hover:bg-background-3 hover:text-secondary' }}">Contact</a>
@@ -166,6 +170,7 @@
                 <a href="{{ route('home') }}" class="block rounded-xl px-3.5 py-2.5 text-base font-medium {{ request()->routeIs('home') ? 'bg-[#edf2ff] text-[#142e6e]' : 'text-secondary hover:bg-background-3' }}">Home</a>
                 <a href="{{ route('platform') }}" class="block rounded-xl px-3.5 py-2.5 text-base font-medium {{ request()->routeIs('platform') ? 'bg-[#edf2ff] text-[#142e6e]' : 'text-secondary hover:bg-background-3' }}">Platform Overview</a>
                 <a href="{{ route('nvidia.showcase') }}" class="block rounded-xl px-3.5 py-2.5 text-base font-medium {{ request()->routeIs('nvidia.showcase') ? 'bg-[#edf2ff] text-[#142e6e]' : 'text-secondary hover:bg-background-3' }}">NVIDIA Technical Showcase</a>
+                <a href="{{ route('nex.x1') }}" class="block rounded-xl px-3.5 py-2.5 text-base font-medium {{ request()->routeIs('nex.x1') ? 'bg-[#edf2ff] text-[#142e6e]' : 'text-secondary hover:bg-background-3' }}">Nex X.1 Demo</a>
                 <a href="{{ route('pricing') }}" class="block rounded-xl px-3.5 py-2.5 text-base font-medium {{ request()->routeIs('pricing') ? 'bg-[#edf2ff] text-[#142e6e]' : 'text-secondary hover:bg-background-3' }}">Pricing Plans</a>
                 <a href="{{ route('about') }}" class="block rounded-xl px-3.5 py-2.5 text-base font-medium {{ request()->routeIs('about') ? 'bg-[#edf2ff] text-[#142e6e]' : 'text-secondary hover:bg-background-3' }}">About Nexvearo</a>
                 <a href="{{ route('contact') }}" class="block rounded-xl px-3.5 py-2.5 text-base font-medium {{ request()->routeIs('contact') ? 'bg-[#edf2ff] text-[#142e6e]' : 'text-secondary hover:bg-background-3' }}">Contact &amp; Offices</a>

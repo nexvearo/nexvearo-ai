@@ -65,4 +65,10 @@ return [
         'currency' => env('STRIPE_CURRENCY', 'usd'),
     ],
 
+    'nvidia_nim' => [
+        'api_key' => env('NVIDIA_NIM_API_KEY'),
+        'base_url' => env('NVIDIA_NIM_BASE_URL', 'https://integrate.api.nvidia.com/v1'),
+        'model' => env('NVIDIA_NIM_MODEL', 'meta/llama-3.1-8b-instruct'),
+    ],
+
 ];

@@ -328,4 +328,157 @@ ready(() => {
             });
         });
     });
+
+    // 11. Nex X.1 Interactive Copilot & GPU Workload Sizer
+    const chatRoot = document.querySelector('[data-nex-x1-chat]');
+    const sizerRoot = document.querySelector('[data-nex-x1-sizer]');
+
+    const escapeHtml = (str) =>
+        String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+
+    const appendChatBubble = (container, role, text, meta = null) => {
+        if (!container) return;
+        const wrap = document.createElement('div');
+        if (role === 'user') {
+            wrap.className = 'flex justify-end';
+            wrap.innerHTML = `<div class="max-w-[85%] rounded-2xl bg-[#142e6e] px-4 py-3 text-sm text-white leading-relaxed">${escapeHtml(text)}</div>`;
+        } else {
+            const sdks = Array.isArray(meta?.sdks_used)
+                ? meta.sdks_used.map((s) => `<span class="rounded bg-white border border-stroke-1 px-2 py-0.5 font-mono text-[10px] text-secondary/65">${escapeHtml(s)}</span>`).join('')
+                : '';
+            const status = meta?.guardrail_status || 'Passed';
+            const badgeCls = status === 'Passed' ? 'bg-[#e8fbc6] text-[#2a5400]' : 'bg-[#fdf7bc] text-[#6b5300]';
+            const latency = meta?.latency_ms ? `${meta.latency_ms}ms` : '';
+
+            wrap.className = 'rounded-2xl border border-stroke-1 bg-background-2 p-4 space-y-2.5 max-w-[92%]';
+            wrap.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs font-semibold text-[#142e6e]">Nex X.1 ${latency ? `<span class="font-mono font-normal text-secondary/45 ml-1">· ${escapeHtml(latency)}</span>` : ''}</span>
+                    <span class="rounded-full ${badgeCls} px-2.5 py-0.5 text-[10px] font-semibold">NeMo Guardrails: ${escapeHtml(status)}</span>
+                </div>
+                <p class="text-sm leading-relaxed text-secondary/85 whitespace-pre-line">${escapeHtml(text)}</p>
+                ${sdks ? `<div class="flex flex-wrap gap-1.5 pt-1">${sdks}</div>` : ''}
+            `;
+        }
+        container.appendChild(wrap);
+        container.scrollTop = container.scrollHeight;
+    };
+
+    const sendNexX1Message = async (message, context = null) => {
+        if (!chatRoot) return;
+        const endpoint = chatRoot.getAttribute('data-endpoint');
+        const list = chatRoot.querySelector('[data-nex-x1-messages]');
+        const input = chatRoot.querySelector('[data-nex-x1-input]');
+        const sendBtn = chatRoot.querySelector('[data-nex-x1-send]');
+        const csrf = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+
+        appendChatBubble(list, 'user', message);
+        if (input) input.value = '';
+        if (sendBtn) {
+            sendBtn.disabled = true;
+            sendBtn.textContent = '...';
+        }
+
+        try {
+            const res = await fetch(endpoint, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': csrf,
+                },
+                body: JSON.stringify({ message, context }),
+            });
+            const data = await res.json();
+            if (!res.ok || !data.ok) {
+                throw new Error(data.message || 'Unable to reach Nex X.1 right now.');
+            }
+            appendChatBubble(list, 'assistant', data.reply, data.meta);
+        } catch (err) {
+            appendChatBubble(list, 'assistant', err?.message || 'Connection error. Please try again.', {
+                guardrail_status: 'Fallback',
+                sdks_used: ['NeMo Guardrails'],
+            });
+        } finally {
+            if (sendBtn) {
+                sendBtn.disabled = false;
+                sendBtn.textContent = 'Send';
+            }
+        }
+    };
+
+    if (chatRoot) {
+        const form = chatRoot.querySelector('[data-nex-x1-form]');
+        const input = chatRoot.querySelector('[data-nex-x1-input]');
+
+        form?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const text = (input?.value || '').trim();
+            if (text.length < 2) return;
+            sendNexX1Message(text);
+        });
+
+        chatRoot.querySelectorAll('[data-nex-x1-prompt]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const prompt = btn.getAttribute('data-nex-x1-prompt');
+                if (prompt) sendNexX1Message(prompt);
+            });
+        });
+    }
+
+    if (sizerRoot) {
+        const modelEl = sizerRoot.querySelector('[data-sizer-model]');
+        const quantEl = sizerRoot.querySelector('[data-sizer-quant]');
+        const modeEl = sizerRoot.querySelector('[data-sizer-mode]');
+        const vramOut = sizerRoot.querySelector('[data-sizer-vram]');
+        const gpuOut = sizerRoot.querySelector('[data-sizer-gpu]');
+        const sdksOut = sizerRoot.querySelector('[data-sizer-sdks]');
+        const sendSizerBtn = sizerRoot.querySelector('[data-sizer-send]');
+
+        const computeSizing = () => {
+            const paramsB = Number(modelEl?.value || 70);
+            const quant = quantEl?.value || 'fp8';
+            const mode = modeEl?.value || 'inference';
+
+            const bytesPerParam = quant === 'fp16' ? 2 : quant === 'fp8' ? 1 : 0.55;
+            const modeFactor = mode === 'training' ? 4.2 : mode === 'lora' ? 1.85 : 1.25;
+            const vramGb = Math.max(12, Math.round(paramsB * bytesPerParam * modeFactor));
+
+            let recommendedGpu = '1× NVIDIA L40S 48GB';
+            if (vramGb > 320) recommendedGpu = '8× NVIDIA H100 SXM5';
+            else if (vramGb > 160) recommendedGpu = '4× NVIDIA H100 SXM5';
+            else if (vramGb > 80) recommendedGpu = '2× NVIDIA H100 SXM5';
+            else if (vramGb > 48) recommendedGpu = '1× NVIDIA A100 80GB';
+
+            const sdkLabel = mode === 'inference'
+                ? 'NIM · TensorRT-LLM · Triton'
+                : 'NeMo · CUDA · Triton';
+
+            if (vramOut) vramOut.textContent = String(vramGb);
+            if (gpuOut) gpuOut.textContent = recommendedGpu;
+            if (sdksOut) sdksOut.textContent = sdkLabel;
+
+            return {
+                model_size: `${paramsB}B`,
+                quantization: quant,
+                mode,
+                vram_gb: vramGb,
+                recommended_gpu: recommendedGpu,
+            };
+        };
+
+        [modelEl, quantEl, modeEl].forEach((el) => el?.addEventListener('change', computeSizing));
+        computeSizing();
+
+        sendSizerBtn?.addEventListener('click', () => {
+            const ctx = computeSizing();
+            const prompt = `Review my ${ctx.model_size} ${ctx.quantization.toUpperCase()} ${ctx.mode} workload (${ctx.vram_gb} GB VRAM -> ${ctx.recommended_gpu}).`;
+            chatRoot?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            sendNexX1Message(prompt, ctx);
+        });
+    }
 });

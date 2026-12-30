@@ -729,7 +729,8 @@
                 </div>
             </div>
 
-            <div class="flex justify-center pt-2">
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+                <x-btn-v3 :href="route('nex.x1')" variant="white">Try Nex X.1 Demo</x-btn-v3>
                 <x-btn-v3 :href="route('nvidia.showcase')" variant="secondary">Inspect Full NVIDIA Showcase</x-btn-v3>
             </div>
         </div>

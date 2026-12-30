@@ -45,6 +45,7 @@
                     <p class="text-base font-medium text-white">Company &amp; Stack</p>
                     <ul class="space-y-3">
                         <li><a href="{{ route('nvidia.showcase') }}" class="footer-link">NVIDIA Technical Showcase</a></li>
+                        <li><a href="{{ route('nex.x1') }}" class="footer-link">Nex X.1 Demo</a></li>
                         <li><a href="{{ route('pricing') }}" class="footer-link">Subscription Pricing</a></li>
                         <li><a href="{{ route('about') }}" class="footer-link">About Nexvearo</a></li>
                         <li><a href="{{ route('contact') }}" class="footer-link">Contact &amp; Demo</a></li>

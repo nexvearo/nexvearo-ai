@@ -242,4 +242,45 @@ class ProductionIntegrationsTest extends TestCase
         $dashHtml = $this->actingAs($admin)->get('/dashboard')->assertStatus(200)->getContent();
         $this->assertStringNotContainsStringIgnoringCase('altitude1', $dashHtml);
     }
+
+    public function test_nex_x1_demo_landing_page_and_chat_endpoint_work(): void
+    {
+        $page = $this->get('/nex-x1')->assertStatus(200);
+        $page->assertSee('Nex X.1', false);
+        $page->assertSee('NVIDIA NIM', false);
+        $page->assertSee('NVIDIA NeMo', false);
+        $page->assertSee('NVIDIA Triton', false);
+        $page->assertSee('NVIDIA CUDA', false);
+        $page->assertSee('NVIDIA Riva', false);
+        $this->assertStringNotContainsStringIgnoringCase('altitude1', $page->getContent());
+
+        // Interactive demo mode (no NIM API key)
+        config(['services.nvidia_nim.api_key' => null]);
+
+        $this->postJson('/nex-x1/chat', [
+            'message' => 'Size GPUs for Llama-3 70B FP8 inference',
+        ])
+            ->assertStatus(200)
+            ->assertJson(['ok' => true])
+            ->assertJsonPath('meta.mode', 'interactive_demo')
+            ->assertJsonPath('meta.guardrail_status', 'Passed')
+            ->assertJsonStructure(['ok', 'reply', 'meta' => ['sdks_used', 'guardrail_status', 'latency_ms']]);
+
+        // Live NVIDIA NIM API mode (mocked)
+        config(['services.nvidia_nim.api_key' => 'nvapi-test-key']);
+        Http::fake([
+            'integrate.api.nvidia.com/*' => Http::response([
+                'choices' => [
+                    ['message' => ['content' => 'Use 2x H100 SXM5 GPUs with TensorRT-LLM FP8.']],
+                ],
+            ], 200),
+        ]);
+
+        $this->postJson('/nex-x1/chat', [
+            'message' => 'Recommend GPUs for 70B inference',
+        ])
+            ->assertStatus(200)
+            ->assertJsonPath('meta.mode', 'nvidia_nim')
+            ->assertJsonPath('reply', 'Use 2x H100 SXM5 GPUs with TensorRT-LLM FP8.');
+    }
 }

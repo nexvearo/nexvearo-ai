@@ -1,0 +1,45 @@
+name: cPanel Artisan Maintenance & Update Seeding
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'Artisan action to execute on cPanel'
+        required: true
+        type: choice
+        default: seed
+        options:
+          - post_deploy
+          - migrate
+          - clear_cache
+          - seed
+          - storage_link
+      seeder:
+        description: 'Idempotent seeder class (used only when action = seed)'
+        required: false
+        type: choice
+        default: UpdateSeeder
+        options:
+          - UpdateSeeder
+          - DatabaseSeeder
+
+jobs:
+  artisan-hook:
+    name: Execute cPanel Artisan Hook
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call /_deploy endpoint via curl
+        env:
+          DEPLOY_URL: ${{ secrets.NEXVEARO_DEPLOY_URL }}
+          DEPLOY_TOKEN: ${{ secrets.NEXVEARO_DEPLOY_TOKEN }}
+          ACTION: ${{ inputs.action }}
+          SEEDER: ${{ inputs.seeder }}
+        run: |
+          TARGET_URL="${DEPLOY_URL:-https://nexvearo.com/_deploy}"
+          echo "Triggering action=${ACTION} seeder=${SEEDER} at ${TARGET_URL}..."
+          curl --fail-with-body -sS -X POST "${TARGET_URL}" \
+            -H "X-Deploy-Token: ${DEPLOY_TOKEN}" \
+            -H "Accept: application/json" \
+            -H "Content-Type: application/json" \
+            -d "{\"action\":\"${ACTION}\",\"seeder\":\"${SEEDER}\"}"
+          echo ""

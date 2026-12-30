@@ -1,0 +1,358 @@
+@import 'tailwindcss';
+
+@source '../views/dashboard/**/*.blade.php';
+@source '../views/auth/**/*.blade.php';
+@source '../views/layouts/dashboard.blade.php';
+@source '../js/dashboard.js';
+
+@theme {
+    --font-sans: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    /* Vuexy Brand Palette */
+    --color-vx-primary: #7367f0;
+    --color-vx-primary-dark: #5e50ee;
+    --color-vx-secondary: #808390;
+    --color-vx-success: #28c76f;
+    --color-vx-info: #00bad1;
+    --color-vx-warning: #ff9f43;
+    --color-vx-danger: #ff4c51;
+}
+
+:root {
+    --vx-primary: #7367f0;
+    --vx-body-bg: #f8f7fa;
+    --vx-card-bg: #ffffff;
+    --vx-sidebar-bg: #ffffff;
+    --vx-navbar-bg: rgba(255, 255, 255, 0.92);
+    --vx-heading: #444050;
+    --vx-body: #6d6b77;
+    --vx-muted: #acaab1;
+    --vx-border: #e6e6e8;
+    --vx-hover-bg: #f3f2f7;
+    --vx-shadow: 0 0.1875rem 0.75rem 0 rgba(47, 43, 61, 0.12);
+    --vx-shadow-sm: 0 0.125rem 0.5rem 0 rgba(47, 43, 61, 0.08);
+    --vx-sidebar-w: 260px;
+
+    /* Subtle badges (light) */
+    --vx-primary-bg: #e9e7fd;
+    --vx-primary-fg: #7367f0;
+    --vx-success-bg: #ddf6e8;
+    --vx-success-fg: #28c76f;
+    --vx-info-bg: #d6f4f8;
+    --vx-info-fg: #00bad1;
+    --vx-warning-bg: #fff0e1;
+    --vx-warning-fg: #ff9f43;
+    --vx-danger-bg: #ffe2e3;
+    --vx-danger-fg: #ff4c51;
+    --vx-secondary-bg: #ebebed;
+    --vx-secondary-fg: #808390;
+}
+
+html.vuexy-dark {
+    --vx-body-bg: #25293c;
+    --vx-card-bg: #2f3349;
+    --vx-sidebar-bg: #2f3349;
+    --vx-navbar-bg: rgba(47, 51, 73, 0.92);
+    --vx-heading: #cfcde4;
+    --vx-body: #acabc1;
+    --vx-muted: #76778e;
+    --vx-border: #44485e;
+    --vx-hover-bg: #393d55;
+    --vx-shadow: 0 0.25rem 1.125rem 0 rgba(15, 20, 34, 0.42);
+    --vx-shadow-sm: 0 0.125rem 0.5rem 0 rgba(15, 20, 34, 0.3);
+
+    /* Subtle badges (dark) */
+    --vx-primary-bg: #3a3b64;
+    --vx-primary-fg: #aba4f6;
+    --vx-success-bg: #2e4b4f;
+    --vx-success-fg: #7edda9;
+    --vx-info-bg: #23475c;
+    --vx-info-fg: #66d6e3;
+    --vx-warning-bg: #4d3f34;
+    --vx-warning-fg: #ffc58e;
+    --vx-danger-bg: #4e3141;
+    --vx-danger-fg: #ff9497;
+    --vx-secondary-bg: #3c4054;
+    --vx-secondary-fg: #b3b5bc;
+}
+
+@layer base {
+    html, body {
+        font-family: var(--font-sans);
+        background-color: var(--vx-body-bg);
+        color: var(--vx-body);
+        -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        color: var(--vx-heading);
+    }
+}
+
+/* Vuexy Shell */
+.vx-sidebar {
+    width: var(--vx-sidebar-w);
+    background-color: var(--vx-sidebar-bg);
+    box-shadow: var(--vx-shadow);
+    border-right: 1px solid var(--vx-border);
+    transition: width 0.25s ease, transform 0.25s ease;
+}
+
+.vx-main {
+    transition: padding-left 0.25s ease;
+}
+
+@media (min-width: 1200px) {
+    .vx-main {
+        padding-left: var(--vx-sidebar-w);
+    }
+    html.sidebar-collapsed .vx-sidebar {
+        width: 82px;
+    }
+    html.sidebar-collapsed .vx-main {
+        padding-left: 82px;
+    }
+    html.sidebar-collapsed .vx-hide-collapsed {
+        display: none !important;
+    }
+    html.sidebar-collapsed .vx-menu-link {
+        justify-content: center;
+        padding-inline: 0.75rem;
+    }
+}
+
+.vx-navbar {
+    background-color: var(--vx-navbar-bg);
+    backdrop-filter: blur(10px);
+    box-shadow: var(--vx-shadow-sm);
+    border: 1px solid var(--vx-border);
+}
+
+.vx-card {
+    background-color: var(--vx-card-bg);
+    border-radius: 0.5rem;
+    box-shadow: var(--vx-shadow);
+    border: 1px solid var(--vx-border);
+}
+
+.vx-menu-header {
+    color: var(--vx-muted);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.9rem 1rem 0.35rem;
+}
+
+.vx-menu-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.58rem 0.9rem;
+    margin-inline: 0.75rem;
+    border-radius: 0.42rem;
+    font-size: 0.9375rem;
+    font-weight: 400;
+    color: var(--vx-heading);
+    transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.vx-menu-link:hover {
+    background-color: var(--vx-hover-bg);
+}
+
+.vx-menu-link.is-active {
+    background: linear-gradient(270deg, rgba(115, 103, 240, 0.74) 0%, #7367f0 100%);
+    color: #ffffff;
+    font-weight: 500;
+    box-shadow: 0 2px 6px rgba(115, 103, 240, 0.4);
+}
+
+.vx-menu-link.is-active:hover {
+    background: linear-gradient(270deg, rgba(115, 103, 240, 0.85) 0%, #685de8 100%);
+}
+
+/* Signature Vuexy Indigo Analytics Banner */
+.vx-analytics-banner {
+    background: linear-gradient(135deg, #7367f0 0%, #5c4ee5 55%, #4839d4 100%);
+    box-shadow: 0 0.25rem 1.25rem rgba(115, 103, 240, 0.32);
+    border-radius: 0.5rem;
+    color: #ffffff;
+}
+
+.vx-banner-stat {
+    background: rgba(0, 0, 0, 0.18);
+    border-radius: 0.375rem;
+    padding: 0.22rem 0.6rem;
+    font-weight: 600;
+    font-size: 0.82rem;
+    display: inline-block;
+    min-width: 48px;
+    text-align: center;
+}
+
+/* Semantic Label Badges */
+.vx-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.28rem 0.65rem;
+    border-radius: 0.3rem;
+    font-size: 0.76rem;
+    font-weight: 500;
+    line-height: 1.1;
+    white-space: nowrap;
+}
+
+.vx-badge-primary { background: var(--vx-primary-bg); color: var(--vx-primary-fg); }
+.vx-badge-success { background: var(--vx-success-bg); color: var(--vx-success-fg); }
+.vx-badge-info { background: var(--vx-info-bg); color: var(--vx-info-fg); }
+.vx-badge-warning { background: var(--vx-warning-bg); color: var(--vx-warning-fg); }
+.vx-badge-danger { background: var(--vx-danger-bg); color: var(--vx-danger-fg); }
+.vx-badge-secondary { background: var(--vx-secondary-bg); color: var(--vx-secondary-fg); }
+
+/* Vuexy Buttons */
+.vx-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    border-radius: 0.375rem;
+    padding: 0.52rem 1.05rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    white-space: nowrap;
+}
+
+.vx-btn-sm {
+    padding: 0.34rem 0.72rem;
+    font-size: 0.78rem;
+}
+
+.vx-btn-primary {
+    background-color: #7367f0;
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(115, 103, 240, 0.35);
+}
+
+.vx-btn-primary:hover {
+    background-color: #6558e8;
+    transform: translateY(-1px);
+}
+
+.vx-btn-label-primary { background: var(--vx-primary-bg); color: var(--vx-primary-fg); }
+.vx-btn-label-primary:hover { background: #7367f0; color: #fff; }
+.vx-btn-label-success { background: var(--vx-success-bg); color: var(--vx-success-fg); }
+.vx-btn-label-success:hover { background: #28c76f; color: #fff; }
+.vx-btn-label-danger { background: var(--vx-danger-bg); color: var(--vx-danger-fg); }
+.vx-btn-label-danger:hover { background: #ff4c51; color: #fff; }
+.vx-btn-label-warning { background: var(--vx-warning-bg); color: var(--vx-warning-fg); }
+.vx-btn-label-warning:hover { background: #ff9f43; color: #fff; }
+.vx-btn-label-secondary { background: var(--vx-secondary-bg); color: var(--vx-secondary-fg); }
+.vx-btn-label-secondary:hover { filter: brightness(0.95); }
+
+/* Inputs */
+.vx-label {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--vx-heading);
+    margin-bottom: 0.35rem;
+}
+
+.vx-input {
+    width: 100%;
+    border-radius: 0.375rem;
+    border: 1px solid var(--vx-border);
+    background-color: var(--vx-card-bg);
+    color: var(--vx-heading);
+    padding: 0.5rem 0.82rem;
+    font-size: 0.875rem;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.vx-input::placeholder {
+    color: var(--vx-muted);
+}
+
+.vx-input:focus {
+    outline: none;
+    border-color: #7367f0;
+    box-shadow: 0 0 0 3px rgba(115, 103, 240, 0.16);
+}
+
+/* Tables */
+.vx-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.vx-table thead th {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--vx-heading);
+    padding: 0.85rem 1.25rem;
+    border-bottom: 1px solid var(--vx-border);
+    border-top: 1px solid var(--vx-border);
+    background-color: var(--vx-body-bg);
+    white-space: nowrap;
+}
+
+.vx-table tbody td {
+    padding: 0.85rem 1.25rem;
+    border-bottom: 1px solid var(--vx-border);
+    font-size: 0.875rem;
+    color: var(--vx-body);
+    vertical-align: middle;
+}
+
+.vx-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.vx-table tbody tr:hover {
+    background-color: var(--vx-hover-bg);
+}
+
+/* Icon wrapper box */
+.vx-avatar-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.42rem;
+    flex-shrink: 0;
+}
+
+/* Progress track */
+.vx-progress {
+    height: 6px;
+    border-radius: 9999px;
+    background-color: var(--vx-secondary-bg);
+    overflow: hidden;
+}
+
+.vx-progress > span {
+    display: block;
+    height: 100%;
+    border-radius: 9999px;
+}
+
+/* Dropdown panel */
+.vx-dropdown-menu {
+    background-color: var(--vx-card-bg);
+    border: 1px solid var(--vx-border);
+    box-shadow: var(--vx-shadow);
+    border-radius: 0.5rem;
+}
+
+/* ApexCharts tooltip compatibility */
+.apexcharts-tooltip {
+    font-family: var(--font-sans) !important;
+}

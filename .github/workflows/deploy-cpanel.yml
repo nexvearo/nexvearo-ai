@@ -1,0 +1,82 @@
+name: Deploy to cPanel (Delta Diff + Post-Deploy)
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-cpanel
+  cancel-in-progress: false
+
+jobs:
+  deploy-files:
+    name: Build & FTPS Delta Deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, pdo_mysql, intl, zip
+          tools: composer:v2
+
+      - name: Install Composer production dependencies
+        run: composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Build Vite frontend assets
+        run: npm ci && npm run build
+
+      - name: Sync delta changes to cPanel via FTPS
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          protocol: ftps
+          dangerous-clean-slate: false
+          state-name: .ftp-deploy-sync-state.json
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            .env
+            .env.*
+            !.env.example
+            node_modules/**
+            tests/**
+            storage/logs/**
+            storage/framework/sessions/**
+            storage/framework/cache/**
+            storage/framework/views/**
+            database/database.sqlite
+
+  post-deploy-artisan:
+    name: Run Migrations & Clear Cache (via curl)
+    needs: deploy-files
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger /_deploy webhook (migrate --force & optimize:clear)
+        env:
+          DEPLOY_URL: ${{ secrets.NEXVEARO_DEPLOY_URL }}
+          DEPLOY_TOKEN: ${{ secrets.NEXVEARO_DEPLOY_TOKEN }}
+        run: |
+          TARGET_URL="${DEPLOY_URL:-https://nexvearo.com/_deploy}"
+          echo "Calling ${TARGET_URL} for post_deploy..."
+          curl --fail-with-body -sS -X POST "${TARGET_URL}" \
+            -H "X-Deploy-Token: ${DEPLOY_TOKEN}" \
+            -H "Accept: application/json" \
+            -H "Content-Type: application/json" \
+            -d '{"action":"post_deploy"}'
+          echo ""

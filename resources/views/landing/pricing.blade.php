@@ -29,7 +29,18 @@
 
 <!-- Pricing Cards -->
 <section class="py-16 sm:py-20">
-    <div class="main-container">
+    <div class="main-container space-y-6">
+        @if (session('status'))
+            <div role="alert" class="mx-auto max-w-2xl rounded-2xl border border-[#76b900]/40 bg-[#e8fbc6] px-5 py-3.5 text-center text-sm font-medium text-[#224200]">
+                {{ session('status') }}
+            </div>
+        @endif
+        @if (session('error'))
+            <div role="alert" class="mx-auto max-w-2xl rounded-2xl border border-red-200 bg-red-50 px-5 py-3.5 text-center text-sm font-medium text-red-700">
+                {{ session('error') }}
+            </div>
+        @endif
+
         <div class="grid grid-cols-1 gap-5 lg:grid-cols-3 items-stretch">
             @foreach ($plans as $plan)
                 <div class="flex flex-col justify-between rounded-[30px] p-8 {{ $plan['highlighted'] ? 'bg-[#142e6e] text-white shadow-[0_28px_70px_-24px_rgba(20,46,110,0.45)] ring-4 ring-[#edf2ff]' : 'bg-background-2 text-secondary border border-stroke-1' }}">
@@ -71,9 +82,20 @@
                     </div>
 
                     <div class="pt-8">
-                        <x-btn-v3 :href="route('contact')" :variant="$plan['highlighted'] ? 'white' : 'secondary'" class="w-full justify-center">
-                            {{ $plan['cta'] }}
-                        </x-btn-v3>
+                        @if ($plan['monthly'])
+                            <form action="{{ route('pricing.checkout') }}" method="POST">
+                                @csrf
+                                <input type="hidden" name="plan" value="{{ $plan['slug'] }}">
+                                <input type="hidden" name="billing" value="monthly" data-billing-input>
+                                <x-btn-v3 type="submit" :variant="$plan['highlighted'] ? 'white' : 'secondary'" class="w-full justify-center">
+                                    {{ $plan['cta'] }}
+                                </x-btn-v3>
+                            </form>
+                        @else
+                            <x-btn-v3 :href="route('contact')" :variant="$plan['highlighted'] ? 'white' : 'secondary'" class="w-full justify-center">
+                                {{ $plan['cta'] }}
+                            </x-btn-v3>
+                        @endif
                     </div>
                 </div>
             @endforeach

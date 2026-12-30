@@ -147,4 +147,99 @@ class ProductionIntegrationsTest extends TestCase
             ->assertStatus(200)
             ->assertJson(['ok' => true, 'action' => 'seed']);
     }
+
+    public function test_firebase_google_sign_in_verifies_and_creates_user(): void
+    {
+        Http::fake([
+            'identitytoolkit.googleapis.com/*' => Http::sequence()
+                ->push(['error' => ['message' => 'INVALID_ID_TOKEN']], 400)
+                ->push([
+                    'users' => [
+                        [
+                            'localId' => 'firebase-uid-999',
+                            'email' => 'googleuser@nexvearo.test',
+                            'displayName' => 'Google Engineer',
+                            'emailVerified' => true,
+                        ],
+                    ],
+                ], 200),
+        ]);
+
+        // Invalid token -> 422
+        $this->postJson('/auth/firebase/google', ['id_token' => 'bad-token'])
+            ->assertStatus(422)
+            ->assertJson(['ok' => false]);
+
+        // Valid token -> creates engineer user & authenticates
+        $this->postJson('/auth/firebase/google', ['id_token' => 'good-token'])
+            ->assertStatus(200)
+            ->assertJson(['ok' => true, 'redirect' => route('dashboard')]);
+
+        $this->assertDatabaseHas('users', [
+            'email' => 'googleuser@nexvearo.test',
+            'firebase_uid' => 'firebase-uid-999',
+            'role' => 'engineer',
+        ]);
+        $this->assertDatabaseHas('activity_logs', [
+            'action' => 'auth.google_login',
+        ]);
+    }
+
+    public function test_stripe_checkout_redirects_to_hosted_page_without_sandbox_labels(): void
+    {
+        // Pricing page must not mention sandbox or altitude1
+        $pricingHtml = $this->get('/pricing')->assertStatus(200)->getContent();
+        $this->assertStringNotContainsStringIgnoringCase('sandbox', $pricingHtml);
+        $this->assertStringNotContainsStringIgnoringCase('altitude1', $pricingHtml);
+
+        Http::fake([
+            'api.stripe.com/v1/checkout/sessions' => Http::response([
+                'id' => 'cs_live_mock_123',
+                'url' => 'https://checkout.stripe.com/c/pay/cs_live_mock_123',
+            ], 200),
+            'api.stripe.com/v1/checkout/sessions/cs_live_mock_123' => Http::response([
+                'id' => 'cs_live_mock_123',
+                'customer_details' => ['email' => 'buyer@company.com'],
+                'metadata' => ['plan_name' => 'Growth Pools', 'billing' => 'annual'],
+            ], 200),
+        ]);
+
+        $this->post('/pricing/checkout', [
+            'plan' => 'growth',
+            'billing' => 'annual',
+        ])->assertRedirect('https://checkout.stripe.com/c/pay/cs_live_mock_123');
+
+        $this->get('/pricing/checkout/success?session_id=cs_live_mock_123')
+            ->assertStatus(200)
+            ->assertSee('Growth Pools', false)
+            ->assertSee('buyer@company.com', false);
+
+        $this->get('/pricing/checkout/cancel')
+            ->assertRedirect(route('pricing'))
+            ->assertSessionHas('status');
+    }
+
+    public function test_tawk_chat_and_no_altitude1_mentions_across_public_and_auth_pages(): void
+    {
+        $home = $this->get('/')->assertStatus(200);
+        $home->assertSee('embed.tawk.to/6b34c1b7f598574383c84f63/1kb319e8d', false);
+
+        $this->assertStringNotContainsStringIgnoringCase('altitude1', $home->getContent());
+
+        $loginHtml = $this->get('/login')->assertStatus(200)->getContent();
+        $loginVisible = preg_replace('/<script\b[^>]*>.*?<\/script>/is', '', $loginHtml);
+        $this->assertStringNotContainsStringIgnoringCase('altitude1', $loginVisible);
+        $this->assertStringContainsString('Continue with Google', $loginHtml);
+
+        $admin = User::create([
+            'name' => 'Admin Check',
+            'email' => 'check@nexvearo.test',
+            'password' => Hash::make('Secret@123'),
+            'role' => 'admin',
+            'is_active' => true,
+        ]);
+
+        $dashHtml = $this->actingAs($admin)->get('/dashboard')->assertStatus(200)->getContent();
+        $this->assertStringNotContainsStringIgnoringCase('altitude1', $dashHtml);
+    }
 }

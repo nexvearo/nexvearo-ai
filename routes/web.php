@@ -12,6 +12,7 @@ use App\Http\Controllers\Dashboard\UserController;
 use App\Http\Controllers\Dashboard\WorkloadRequestController;
 use App\Http\Controllers\DeployHookController;
 use App\Http\Controllers\LandingController;
+use App\Http\Controllers\StripeCheckoutController;
 use Illuminate\Support\Facades\Route;
 
 // Automated cPanel Post-Deploy Artisan Webhook (CSRF-exempt, token-protected)
@@ -22,6 +23,9 @@ Route::get('/', [LandingController::class, 'home'])->name('home');
 Route::get('/platform', [LandingController::class, 'platform'])->name('platform');
 Route::get('/nvidia-showcase', [LandingController::class, 'nvidiaShowcase'])->name('nvidia.showcase');
 Route::get('/pricing', [LandingController::class, 'pricing'])->name('pricing');
+Route::post('/pricing/checkout', [StripeCheckoutController::class, 'checkout'])->name('pricing.checkout');
+Route::get('/pricing/checkout/success', [StripeCheckoutController::class, 'success'])->name('pricing.checkout.success');
+Route::get('/pricing/checkout/cancel', [StripeCheckoutController::class, 'cancel'])->name('pricing.checkout.cancel');
 Route::get('/about', [LandingController::class, 'about'])->name('about');
 Route::get('/contact', [LandingController::class, 'contact'])->name('contact');
 Route::post('/contact', [LandingController::class, 'storeContact'])->name('contact.store');
@@ -32,6 +36,7 @@ Route::get('/console', [LandingController::class, 'consolePreview'])->name('cons
 // Authentication
 Route::get('/login', [LoginController::class, 'showLoginForm'])->middleware('guest')->name('login');
 Route::post('/login', [LoginController::class, 'login'])->middleware('guest')->name('login.attempt');
+Route::post('/auth/firebase/google', [LoginController::class, 'firebaseGoogleLogin'])->middleware('guest')->name('login.firebase');
 Route::post('/logout', [LoginController::class, 'logout'])->middleware('auth')->name('logout');
 
 // Protected Vuexy Admin Dashboard (Phase 02)

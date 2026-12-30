@@ -69,6 +69,7 @@ LFTP_EXCLUDE_REGEX = [
     r"^database/database\.sqlite$",
     r"^\.nexvearo-deploy-state\.json$",
     r"^\.ftp-deploy-sync-state\.json$",
+    r"\.pdf$",
 ]
 
 
@@ -92,6 +93,8 @@ def normalize_remote_dir(raw: str) -> str:
 
 
 def is_excluded(rel_posix: str) -> bool:
+    if rel_posix.lower().endswith(".pdf"):
+        return True
     if rel_posix in EXCLUDE_FILES:
         return True
     parts = rel_posix.split("/")

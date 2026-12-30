@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Sign In — Nexvearo Console</title>
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,7 +39,7 @@
                     <div class="flex items-center justify-between border-b border-[#e6e6e8] pb-4">
                         <div>
                             <p class="text-xs font-semibold uppercase tracking-wider text-[#7367f0]">AI GPU Control Plane</p>
-                            <h2 class="text-lg font-semibold text-[#444050] mt-0.5">{{ config('database.connections.' . config('database.default') . '.database', 'altitude1_nexvearo') }} Cluster Overview</h2>
+                            <h2 class="text-lg font-semibold text-[#444050] mt-0.5">Nexvearo GPU Cluster Overview</h2>
                         </div>
                         <span class="vx-badge vx-badge-success">Live SQL</span>
                     </div>
@@ -176,6 +177,31 @@
                     </button>
                 </form>
 
+                @if (app(\App\Services\FirebaseAuthService::class)->isConfigured())
+                    <div class="relative flex items-center py-0.5">
+                        <div class="grow border-t border-[var(--vx-border)]"></div>
+                        <span class="mx-3 shrink-0 text-xs font-medium uppercase tracking-wider text-[#808390]">or</span>
+                        <div class="grow border-t border-[var(--vx-border)]"></div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <button
+                            type="button"
+                            id="firebase-google-btn"
+                            class="flex w-full items-center justify-center gap-2.5 rounded-md border border-[var(--vx-border)] bg-white px-4 py-2.5 text-sm font-medium text-[#444050] shadow-xs hover:bg-[#f8f7fa] transition-colors cursor-pointer"
+                        >
+                            <svg class="size-4.5" viewBox="0 0 24 24" aria-hidden="true">
+                                <path fill="#4285F4" d="M23.52 12.27c0-.85-.08-1.68-.22-2.48H12v4.69h6.46c-.28 1.5-1.12 2.77-2.39 3.62v3.01h3.87c2.26-2.08 3.58-5.15 3.58-8.84Z"/>
+                                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.94-2.89l-3.87-3.01c-1.07.72-2.44 1.15-4.07 1.15-3.13 0-5.78-2.11-6.73-4.96H1.27v3.11A12 12 0 0 0 12 24Z"/>
+                                <path fill="#FBBC05" d="M5.27 14.29A7.2 7.2 0 0 1 4.9 12c0-.8.14-1.57.37-2.29V6.6H1.27A12 12 0 0 0 0 12c0 1.94.46 3.77 1.27 5.4l4-3.11Z"/>
+                                <path fill="#EA4335" d="M12 4.75c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.27 6.6l4 3.11c.95-2.85 3.6-4.96 6.73-4.96Z"/>
+                            </svg>
+                            <span id="firebase-google-label">Continue with Google</span>
+                        </button>
+                        <p id="firebase-auth-error" class="hidden rounded-md bg-[#ffe2e3] px-3 py-2 text-xs font-medium text-[#b5272b]"></p>
+                    </div>
+                @endif
+
                 <!-- Quick Demo Role Pills -->
                 <div class="rounded-lg border border-dashed border-[#c8c4f9] bg-[#f8f7fa] p-4 space-y-2.5">
                     <p class="text-[11px] font-semibold uppercase tracking-wider text-[#7367f0]">Demo Accounts (Click to Autofill)</p>
@@ -195,5 +221,69 @@
             </div>
         </div>
     </div>
+
+    @if (app(\App\Services\FirebaseAuthService::class)->isConfigured())
+        @php
+            $firebaseWebConfig = [
+                'apiKey' => config('services.firebase.api_key'),
+                'authDomain' => config('services.firebase.auth_domain'),
+                'projectId' => config('services.firebase.project_id'),
+                'storageBucket' => config('services.firebase.storage_bucket'),
+                'messagingSenderId' => config('services.firebase.messaging_sender_id'),
+                'appId' => config('services.firebase.app_id'),
+            ];
+        @endphp
+        <script type="module">
+            import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+            import { getAuth, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+            const firebaseConfig = @json($firebaseWebConfig);
+
+            const app = initializeApp(firebaseConfig);
+            const auth = getAuth(app);
+            const provider = new GoogleAuthProvider();
+            provider.setCustomParameters({ prompt: 'select_account' });
+
+            const btn = document.getElementById('firebase-google-btn');
+            const label = document.getElementById('firebase-google-label');
+            const errBox = document.getElementById('firebase-auth-error');
+            const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+
+            btn?.addEventListener('click', async () => {
+                errBox?.classList.add('hidden');
+                btn.disabled = true;
+                if (label) label.textContent = 'Signing in with Google...';
+
+                try {
+                    const result = await signInWithPopup(auth, provider);
+                    const idToken = await result.user.getIdToken();
+
+                    const res = await fetch(@json(route('login.firebase')), {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json',
+                            'X-CSRF-TOKEN': csrfToken,
+                        },
+                        body: JSON.stringify({ id_token: idToken }),
+                    });
+
+                    const data = await res.json();
+                    if (!res.ok || !data.ok) {
+                        throw new Error(data.message || 'Unable to verify Google account.');
+                    }
+
+                    window.location.href = data.redirect || '/dashboard';
+                } catch (err) {
+                    if (errBox) {
+                        errBox.textContent = err?.message || 'Google sign-in was cancelled or failed.';
+                        errBox.classList.remove('hidden');
+                    }
+                    btn.disabled = false;
+                    if (label) label.textContent = 'Continue with Google';
+                }
+            });
+        </script>
+    @endif
 </body>
 </html>

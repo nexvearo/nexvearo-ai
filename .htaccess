@@ -1,0 +1,15 @@
+<IfModule mod_rewrite.c>
+    Options -Indexes
+    RewriteEngine On
+
+    # Forward Authorization header to PHP
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Block direct access to sensitive project files
+    RewriteRule ^(\.env|\.env\..*|\.git.*|composer\.(json|lock)|package(-lock)?\.json|phpunit\.xml|artisan|\.nexvearo-deploy-state\.json|\.ftp-deploy-sync-state\.json)$ - [F,L,NC]
+
+    # Route all requests into public/ directory
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>

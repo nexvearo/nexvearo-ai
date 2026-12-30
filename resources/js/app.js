@@ -293,6 +293,10 @@ ready(() => {
                 periods.forEach((periodEl) => {
                     periodEl.textContent = mode === 'annual' ? 'per month, billed annually' : 'per month, billed monthly';
                 });
+
+                document.querySelectorAll('input[data-billing-input]').forEach((input) => {
+                    input.value = mode === 'annual' ? 'annual' : 'monthly';
+                });
             });
         });
     });

@@ -10,14 +10,10 @@ use App\Http\Controllers\Dashboard\InquiryController;
 use App\Http\Controllers\Dashboard\ReportController;
 use App\Http\Controllers\Dashboard\UserController;
 use App\Http\Controllers\Dashboard\WorkloadRequestController;
-use App\Http\Controllers\DeployHookController;
 use App\Http\Controllers\LandingController;
 use App\Http\Controllers\NexX1Controller;
 use App\Http\Controllers\StripeCheckoutController;
 use Illuminate\Support\Facades\Route;
-
-// Automated cPanel Post-Deploy Artisan Webhook (CSRF-exempt, token-protected)
-Route::post('/_deploy', DeployHookController::class)->name('deploy.hook');
 
 // Public Landing Website (Phase 01)
 Route::get('/', [LandingController::class, 'home'])->name('home');

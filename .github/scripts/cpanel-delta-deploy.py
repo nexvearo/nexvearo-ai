@@ -240,6 +240,18 @@ def main() -> int:
         if remote_dir != ".":
             cmds.append(f"cd {lftp_quote(remote_dir)}")
 
+        # Always guarantee required Laravel runtime directories exist on cPanel
+        # even though their contents are excluded from FTPS syncing.
+        for runtime_dir in (
+            "storage/framework/views",
+            "storage/framework/cache/data",
+            "storage/framework/sessions",
+            "storage/logs",
+            "storage/app/public",
+            "bootstrap/cache",
+        ):
+            cmds.append(f"mkdir -p -f {lftp_quote(runtime_dir)}")
+
         if use_mirror:
             print(f"Running lftp mirror (--reverse --parallel=3 --continue) into {remote_dir}...")
             excludes = " ".join(f"--exclude {lftp_quote(pat)}" for pat in LFTP_EXCLUDE_REGEX)

@@ -38,7 +38,7 @@
                     <div class="flex items-center justify-between border-b border-[#e6e6e8] pb-4">
                         <div>
                             <p class="text-xs font-semibold uppercase tracking-wider text-[#7367f0]">AI GPU Control Plane</p>
-                            <h2 class="text-lg font-semibold text-[#444050] mt-0.5">nexvearo_altitude1 Cluster Overview</h2>
+                            <h2 class="text-lg font-semibold text-[#444050] mt-0.5">{{ config('database.connections.' . config('database.default') . '.database', 'altitude1_nexvearo') }} Cluster Overview</h2>
                         </div>
                         <span class="vx-badge vx-badge-success">Live SQL</span>
                     </div>

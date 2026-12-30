@@ -157,7 +157,7 @@
                 <span class="font-semibold text-[var(--vx-heading)]">Database</span>
                 <span class="inline-flex size-2 rounded-full bg-[#28c76f]"></span>
             </div>
-            <p class="mt-0.5 font-mono text-[11px] text-[var(--vx-muted)]">nexvearo_altitude1</p>
+            <p class="mt-0.5 font-mono text-[11px] text-[var(--vx-muted)]">{{ config('database.connections.' . config('database.default') . '.database', 'altitude1_nexvearo') }}</p>
         </div>
     </aside>
 

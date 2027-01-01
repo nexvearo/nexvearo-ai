@@ -12,7 +12,7 @@
                     <x-brand-logo variant="light" />
                 </a>
                 <p class="max-w-[330px] text-sm leading-relaxed text-white/65">
-                    AI GPU Workload Orchestration &amp; Compute Resource Optimization Platform. Built for structured visibility across GPU nodes, compute pools, workload requests, and allocations.
+                    An intelligent GPU orchestration platform that simplifies AI workload scheduling, optimizes compute resource allocation, and improves infrastructure utilization through centralized management and monitoring.
                 </p>
                 <div class="inline-flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-white/10 bg-white/5 px-3.5 py-2 text-xs text-white/75">
                     <span>Founded <strong class="text-white">23 November 2023</strong></span>

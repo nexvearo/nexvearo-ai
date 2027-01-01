@@ -31,10 +31,10 @@
             <!-- Hero headline + subcopy -->
             <div class="mx-auto mt-7 max-w-[880px] text-center space-y-5">
                 <h1 data-reveal data-delay="0.08" class="text-heading-1 font-medium text-white">
-                    Orchestrate AI GPU Workloads with Complete Visibility
+                    Smarter GPU Scheduling for the Next Generation of AI.
                 </h1>
-                <p data-reveal data-delay="0.14" class="mx-auto max-w-[660px] text-base sm:text-lg leading-relaxed text-white/85">
-                    Nexvearo centralizes GPU node inventories, compute pools, workload requests, allocation histories, and capacity dashboards in one structured platform—paired with our proposed NVIDIA technical showcase.
+                <p data-reveal data-delay="0.14" class="mx-auto max-w-[680px] text-base sm:text-lg leading-relaxed text-white/85">
+                    Intelligently manage GPU workloads, allocate compute resources, and optimize infrastructure utilization through a centralized orchestration platform built to support demanding AI workloads and scalable computing operations.
                 </p>
             </div>
 
@@ -212,13 +212,13 @@
 ============================================================ -->
 <section class="py-14 sm:py-20 lg:py-24" id="core-modules">
     <div class="main-container">
-        <div class="mx-auto max-w-[740px] text-center space-y-3 mb-10 sm:mb-12">
+        <div class="mx-auto max-w-[780px] text-center space-y-3 mb-10 sm:mb-12">
             <span data-reveal class="badge bg-[#edf2ff] text-[#142e6e] uppercase">Core Platform Modules</span>
             <h2 data-reveal data-delay="0.06" class="text-heading-2 font-medium text-secondary">
-                Five structured pillars for GPU resource oversight
+                Intelligent Capabilities That Put Every GPU Resource to Work
             </h2>
             <p data-reveal data-delay="0.12" class="text-base sm:text-lg text-secondary/65">
-                Every workflow maps directly to our Laravel backend and SQL schema—from hardware registration through allocation release.
+                Manage complex AI computing operations through one connected platform. From GPU workload scheduling to resource optimization, our capabilities help teams improve infrastructure utilization, coordinate compute tasks, and maintain efficient AI workload operations.
             </p>
         </div>
 
@@ -386,10 +386,10 @@
                 <div class="max-w-[740px] space-y-4">
                     <span data-reveal class="badge bg-white/15 text-white uppercase">Why Nexvearo</span>
                     <h2 data-reveal data-delay="0.06" class="text-heading-2 font-medium text-white">
-                        We empower AI infrastructure teams to take control of every GPU cycle.
+                        Bringing Intelligence and Control to Every GPU Computing Operation
                     </h2>
                     <p data-reveal data-delay="0.12" class="text-base sm:text-lg text-white/80 max-w-[650px]">
-                        Whether managing a single research cluster or multi-department compute pools across regions, Nexvearo brings clarity, accountability, and audit-ready resource oversight.
+                        Managing AI infrastructure requires more than computing power. Our platform brings workload orchestration, resource allocation, GPU monitoring, and compute optimization together.
                     </p>
                 </div>
                 <div data-reveal data-delay="0.18">
@@ -409,10 +409,10 @@
 
                 <div class="mt-8 grid grid-cols-1 gap-4 md:grid-cols-4">
                     @foreach ([
-                        ['step' => '01', 'title' => 'Register Nodes', 'desc' => 'Record GPU hardware specs, VRAM, and node availability.', 'accent' => 'text-[#83e7ee]'],
-                        ['step' => '02', 'title' => 'Group Pools', 'desc' => 'Organize by cluster, department, or environment.', 'accent' => 'text-white'],
-                        ['step' => '03', 'title' => 'Queue Workloads', 'desc' => 'Capture owners, resource needs, and priority approvals.', 'accent' => 'text-[#c6f56f]'],
-                        ['step' => '04', 'title' => 'Track & Report', 'desc' => 'Log assignments, completion, release & utilization.', 'accent' => 'text-[#83e7ee]'],
+                        ['step' => '01', 'title' => 'Connect Your Compute Infrastructure', 'desc' => 'Bring your available GPU resources and computing infrastructure into one centralized environment to establish a clear view of your compute capacity.', 'accent' => 'text-[#83e7ee]'],
+                        ['step' => '02', 'title' => 'Submit & Prioritize AI Workloads', 'desc' => 'Define your computing tasks and organize workloads based on resource requirements, processing needs, and execution priorities.', 'accent' => 'text-white'],
+                        ['step' => '03', 'title' => 'Orchestrate & Allocate Resources', 'desc' => 'Coordinate workload execution and distribute available GPU resources based on computing requirements and infrastructure capacity.', 'accent' => 'text-[#c6f56f]'],
+                        ['step' => '04', 'title' => 'Monitor, Analyze & Optimize', 'desc' => 'Review GPU utilization, workload performance, and resource consumption to identify opportunities for better infrastructure efficiency.', 'accent' => 'text-[#83e7ee]'],
                     ] as $flow)
                         <div class="relative rounded-2xl border border-white/12 bg-white/[0.06] p-5">
                             <span class="font-mono text-xs font-semibold {{ $flow['accent'] }}">STEP {{ $flow['step'] }}</span>
@@ -455,19 +455,19 @@
 ============================================================ -->
 <section class="py-16 sm:py-20 lg:py-28">
     <div class="main-container space-y-12">
-        <div class="max-w-[760px] space-y-3">
+        <div class="max-w-[780px] space-y-3">
             <h2 data-reveal class="text-heading-2 font-medium text-secondary">
-                Simplify GPU compute operations across every team
+                Powering the Computing Needs Behind Tomorrow's AI Innovations
             </h2>
             <p data-reveal data-delay="0.06" class="text-base sm:text-lg text-secondary/65">
-                Designed around clean relational workflows that give infrastructure engineers, cloud admins, and leadership the exact information they need.
+                From AI model training to large-scale computing operations, our platform supports teams that depend on GPU infrastructure.
             </p>
         </div>
 
         <div data-reveal class="grid grid-cols-12 gap-2 rounded-[30px] bg-background-4 p-2">
             <!-- Card 1 -->
-            <div class="col-span-12 md:col-span-4 lg:col-span-3">
-                <div class="flex h-[214px] flex-col justify-between rounded-[22px] bg-white p-6">
+            <div class="col-span-12 md:col-span-6 lg:col-span-3">
+                <div class="flex h-full min-h-[224px] flex-col justify-between gap-4 rounded-[22px] bg-white p-6">
                     <span class="flex size-12 items-center justify-center rounded-xl bg-[#142e6e] text-white">
                         <svg class="size-6" viewBox="0 0 24 24" fill="none">
                             <rect x="4" y="4" width="16" height="7" rx="2" stroke="currentColor" stroke-width="1.8"/>
@@ -477,15 +477,16 @@
                         </svg>
                     </span>
                     <div>
-                        <h3 class="text-heading-6 font-medium text-secondary">Node Specification Registry</h3>
-                        <p class="mt-1 text-xs text-secondary/60">Models, VRAM, counts &amp; availability in one structured catalog.</p>
+                        <span class="font-mono text-[11px] font-semibold text-[#142e6e]/60">01</span>
+                        <h3 class="text-heading-6 font-medium text-secondary">AI Model Training &amp; Development</h3>
+                        <p class="mt-1.5 text-xs leading-relaxed text-secondary/65">Coordinate GPU resources for AI model training tasks, helping machine learning teams manage computing workloads and make better use of available infrastructure.</p>
                     </div>
                 </div>
             </div>
 
             <!-- Card 2 -->
-            <div class="col-span-12 md:col-span-4 lg:col-span-3">
-                <div class="flex h-[214px] flex-col justify-between rounded-[22px] bg-white p-6">
+            <div class="col-span-12 md:col-span-6 lg:col-span-3">
+                <div class="flex h-full min-h-[224px] flex-col justify-between gap-4 rounded-[22px] bg-white p-6">
                     <span class="flex size-12 items-center justify-center rounded-xl bg-[#edf2ff] text-[#142e6e]">
                         <svg class="size-6" viewBox="0 0 24 24" fill="none">
                             <rect x="3" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.8"/>
@@ -495,15 +496,16 @@
                         </svg>
                     </span>
                     <div>
-                        <h3 class="text-heading-6 font-medium text-secondary">Compute Pool Isolation</h3>
-                        <p class="mt-1 text-xs text-secondary/60">Group capacity by cluster, department, or environment.</p>
+                        <span class="font-mono text-[11px] font-semibold text-[#142e6e]/60">02</span>
+                        <h3 class="text-heading-6 font-medium text-secondary">Large Language Model (LLM) Workloads</h3>
+                        <p class="mt-1.5 text-xs leading-relaxed text-secondary/65">Manage resource-intensive LLM training, fine-tuning, and inference workloads through organized GPU scheduling and compute allocation.</p>
                     </div>
                 </div>
             </div>
 
             <!-- Card 3 -->
-            <div class="col-span-12 md:col-span-4 lg:col-span-3">
-                <div class="flex h-[214px] flex-col justify-between rounded-[22px] bg-white p-6">
+            <div class="col-span-12 md:col-span-6 lg:col-span-3">
+                <div class="flex h-full min-h-[224px] flex-col justify-between gap-4 rounded-[22px] bg-white p-6">
                     <span class="flex size-12 items-center justify-center rounded-xl bg-[#e8fbc6] text-[#285200]">
                         <svg class="size-6" viewBox="0 0 24 24" fill="none">
                             <path d="M5 7h14M5 12h10M5 17h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
@@ -511,15 +513,16 @@
                         </svg>
                     </span>
                     <div>
-                        <h3 class="text-heading-6 font-medium text-secondary">Workload Priority Queues</h3>
-                        <p class="mt-1 text-xs text-secondary/60">Standardize intake with owners, deadlines &amp; approvals.</p>
+                        <span class="font-mono text-[11px] font-semibold text-[#142e6e]/60">03</span>
+                        <h3 class="text-heading-6 font-medium text-secondary">High-Performance Computing (HPC)</h3>
+                        <p class="mt-1.5 text-xs leading-relaxed text-secondary/65">Support demanding scientific and technical computing operations by coordinating GPU workloads and distributing compute resources efficiently.</p>
                     </div>
                 </div>
             </div>
 
             <!-- Card 4: Tall dark navy visual card (row-span-2 on lg) -->
             <div class="col-span-12 md:col-span-6 lg:col-span-3 lg:row-span-2">
-                <div class="relative flex h-[280px] lg:h-[436px] flex-col justify-between overflow-hidden rounded-[22px] bg-gradient-to-b from-[#0c1f4d] via-[#142e6e] to-[#20459c] p-6 text-white">
+                <div class="relative flex h-full min-h-[300px] lg:min-h-[456px] flex-col justify-between overflow-hidden rounded-[22px] bg-gradient-to-b from-[#0c1f4d] via-[#142e6e] to-[#20459c] p-6 text-white">
                     <div class="pointer-events-none absolute inset-0 nex-dot-grid opacity-25"></div>
                     <div class="relative z-10">
                         <span class="rounded-full bg-white/15 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#83e7ee]">Rack Topology</span>
@@ -550,7 +553,7 @@
 
             <!-- Card 5 -->
             <div class="col-span-12 md:col-span-6 lg:col-span-3">
-                <div class="flex h-[214px] flex-col justify-between rounded-[22px] bg-white p-6">
+                <div class="flex h-full min-h-[224px] flex-col justify-between gap-4 rounded-[22px] bg-white p-6">
                     <span class="flex size-12 items-center justify-center rounded-xl bg-[#1a1a1c] text-white">
                         <svg class="size-6" viewBox="0 0 24 24" fill="none">
                             <path d="M12 8v4l3 2" stroke="#c6f56f" stroke-width="1.8" stroke-linecap="round"/>
@@ -558,37 +561,40 @@
                         </svg>
                     </span>
                     <div>
-                        <h3 class="text-heading-6 font-medium text-secondary">Allocation &amp; Release Logs</h3>
-                        <p class="mt-1 text-xs text-secondary/60">Immutable historical trail of assignments and completions.</p>
+                        <span class="font-mono text-[11px] font-semibold text-[#142e6e]/60">04</span>
+                        <h3 class="text-heading-6 font-medium text-secondary">AI Inference &amp; Model Deployment</h3>
+                        <p class="mt-1.5 text-xs leading-relaxed text-secondary/65">Manage GPU resources for AI inference operations, helping teams coordinate model-serving workloads and maintain visibility into compute utilization.</p>
                     </div>
                 </div>
             </div>
 
-            <!-- Card 6: Utilization sparkline card -->
+            <!-- Card 6 -->
             <div class="col-span-12 md:col-span-6 lg:col-span-3">
-                <div class="flex h-[214px] flex-col justify-between rounded-[22px] bg-[#edf2ff] p-6">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-semibold text-[#142e6e]">Weekly Capacity Trend</span>
-                        <span class="rounded-full bg-white px-2 py-0.5 font-mono text-[10px] font-semibold text-[#2d5700]">+14%</span>
+                <div class="flex h-full min-h-[224px] flex-col justify-between gap-4 rounded-[22px] bg-[#edf2ff] p-6">
+                    <span class="flex size-12 items-center justify-center rounded-xl bg-white text-[#142e6e]">
+                        <svg class="size-6" viewBox="0 0 24 24" fill="none">
+                            <circle cx="7" cy="7" r="3" stroke="currentColor" stroke-width="1.8"/>
+                            <circle cx="17" cy="7" r="3" stroke="currentColor" stroke-width="1.8"/>
+                            <circle cx="12" cy="17" r="3" stroke="currentColor" stroke-width="1.8"/>
+                            <path d="M9.5 8.5 11 14.2M14.5 8.5 13 14.2M10 7h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                        </svg>
+                    </span>
+                    <div>
+                        <span class="font-mono text-[11px] font-semibold text-[#142e6e]/70">05</span>
+                        <h3 class="text-heading-6 font-medium text-secondary">Multi-GPU &amp; Distributed Computing</h3>
+                        <p class="mt-1.5 text-xs leading-relaxed text-[#142e6e]/75">Organize computing tasks across multiple GPU resources to support parallel processing, distributed workloads, and demanding AI development environments.</p>
                     </div>
-                    <svg class="w-full h-16" viewBox="0 0 220 64" fill="none" aria-hidden="true">
-                        <path d="M4 52 C28 48, 38 30, 62 34 C86 38, 102 18, 128 24 C154 30, 174 10, 216 14" stroke="#142e6e" stroke-width="3" stroke-linecap="round"/>
-                        <path d="M4 52 C28 48, 38 30, 62 34 C86 38, 102 18, 128 24 C154 30, 174 10, 216 14 L216 60 L4 60 Z" fill="url(#sparkGrad)" opacity="0.28"/>
-                        <defs>
-                            <linearGradient id="sparkGrad" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stop-color="#142e6e"/>
-                                <stop offset="100%" stop-color="#edf2ff" stop-opacity="0"/>
-                            </linearGradient>
-                        </defs>
-                    </svg>
-                    <p class="text-xs text-[#142e6e]/75">Registered vs. allocated GPU summary reporting.</p>
                 </div>
             </div>
 
-            <!-- Card 7: CTA Card -->
+            <!-- Card 7 -->
             <div class="col-span-12 md:col-span-6 lg:col-span-3">
-                <div class="flex h-[214px] flex-col justify-between rounded-[22px] bg-white p-6">
-                    <h3 class="text-heading-6 font-medium text-secondary">Manage every GPU pool in one place</h3>
+                <div class="flex h-full min-h-[224px] flex-col justify-between gap-4 rounded-[22px] bg-white p-6">
+                    <div>
+                        <span class="font-mono text-[11px] font-semibold text-[#142e6e]/60">06</span>
+                        <h3 class="text-heading-6 font-medium text-secondary">Cloud &amp; Data Center Infrastructure</h3>
+                        <p class="mt-1.5 text-xs leading-relaxed text-secondary/65">Improve visibility into shared GPU infrastructure by monitoring resource consumption, coordinating workloads, and identifying opportunities to optimize compute capacity.</p>
+                    </div>
                     <x-btn-v3 :href="route('platform')" variant="secondary" size="sm">View Platform</x-btn-v3>
                 </div>
             </div>
@@ -743,9 +749,10 @@
 <section class="py-16 sm:py-20 lg:py-24" data-carousel>
     <div class="main-container space-y-8">
         <div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
-            <div class="space-y-2 max-w-[600px]">
-                <span class="badge bg-[#edf2ff] text-[#142e6e] uppercase">Built for Every Stakeholder</span>
-                <h2 class="text-heading-2 font-medium text-secondary">Clarity tailored to your role</h2>
+            <div class="space-y-2 max-w-[680px]">
+                <span class="badge bg-[#edf2ff] text-[#142e6e] uppercase">Testimonials</span>
+                <h2 class="text-heading-2 font-medium text-secondary">Voices Behind Smarter GPU Operations and Better Compute Efficiency</h2>
+                <p class="text-base text-secondary/65">Discover how AI engineers, infrastructure specialists, and technology leaders value intelligent workload orchestration, optimized resource allocation, and improved GPU infrastructure management.</p>
             </div>
             <div class="flex items-center gap-2">
                 <button type="button" data-carousel-prev aria-label="Previous perspective" class="flex size-11 items-center justify-center rounded-full border border-stroke-1 bg-white text-secondary hover:bg-[#142e6e] hover:text-white hover:border-[#142e6e] transition-colors cursor-pointer">
@@ -774,7 +781,7 @@
                             <span class="flex size-10 items-center justify-center rounded-full text-xs font-bold {{ $card['accent'] }}">{{ $card['initials'] }}</span>
                             <div>
                                 <p class="text-xs font-semibold text-secondary">{{ $card['name'] }}</p>
-                                <p class="text-[11px] text-secondary/55">Nexvearo Target User</p>
+                                <p class="text-[11px] text-secondary/55">{{ $card['role'] }}</p>
                             </div>
                         </div>
                     </article>
@@ -856,9 +863,9 @@
         <div class="grid grid-cols-12 gap-10 lg:gap-12 items-start">
             <div class="col-span-12 lg:col-span-5 lg:sticky lg:top-28 space-y-4">
                 <span class="badge bg-[#edf2ff] text-[#142e6e] uppercase">FAQ</span>
-                <h2 class="text-heading-2 font-medium text-secondary">Clarity for every compute stakeholder</h2>
-                <p class="text-base text-secondary/65 max-w-[420px]">
-                    Straightforward answers on platform capabilities, initial MVP boundaries, our proposed NVIDIA showcase, and global corporate structure.
+                <h2 class="text-heading-2 font-medium text-secondary">Everything You Want to Know About Smarter GPU Orchestration</h2>
+                <p class="text-base text-secondary/65 max-w-[440px]">
+                    Explore how our platform helps you manage GPU workloads, allocate computing resources, monitor infrastructure utilization, and optimize AI computing operations through one centralized environment.
                 </p>
                 <div class="pt-2">
                     <x-btn-v3 :href="route('contact')" variant="stone" size="sm">Ask Our Team Directly</x-btn-v3>
